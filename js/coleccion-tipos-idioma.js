@@ -1,4 +1,4 @@
-/* MastersMon V3.0 - Visual type localization. Keeps canonical API/filter values unchanged. */
+/* MastersMon V4.2 - Localized types and regional UI parity (no gameplay mutations). */
 (()=>{'use strict';
 const entries=[
  ['normal','Normal','Normal'],['fire','Fuego','Fire'],['water','Agua','Water'],['grass','Planta','Grass'],
@@ -14,7 +14,6 @@ const lang=()=>localStorage.getItem('mastersmon_lang')==='en'?'en':'es';
 const label=raw=>{const match=lookup.get(fold(raw));return match?match[lang()]:null};
 function translateParts(value){
  const str=String(value||'');
- // Only touch strings that are type names or a short list of type names.
  const bits=str.split(/(\s*[\/|,·]\s*)/);
  let count=0;
  const result=bits.map((bit,i)=>i%2===0?(label(bit)?(count++,label(bit)):bit):bit).join('');
@@ -25,15 +24,12 @@ function translateText(node){
  if(!source||!source.trim())return;
  const exact=translateParts(source);
  if(exact!==null){if(exact!==source)node.nodeValue=exact;return;}
- // Move subtitle: Ghost · Power 60 / Fantasma · Potencia 60.
  const m=source.match(/^(\s*)([\p{L}áéíóúüñÁÉÍÓÚÜÑ-]+)(\s*[·:-]\s*(?:Potencia|Power|Poder|Tipo|Type)\b[\s\S]*)$/u);
  if(m){const t=label(m[2]);if(t){const updated=m[1]+t+m[3];if(updated!==source)node.nodeValue=updated;}}
 }
 let scheduled=false;
 const roots=['typeButtons','pokemonGrid','pokemonDetail','recentList'];
 function update(){
- // Filter names are rendered using stable localized CSS labels in mypokemon.html.
- // Do not rewrite filter button content or interfere with their event listeners.
  const filter=document.getElementById('typeButtons');
  if(filter){
   const order=['normal','fire','water','grass','electric','psychic','fighting','rock','ground','flying','bug','ghost','dragon','ice','dark','steel','fairy','poison'];
@@ -48,25 +44,34 @@ function update(){
  }
 }
 
-// ALOLA_V3D: correct the visual identity of regional captures in the existing collection.
-// We don't modify capture records or the evolution engine. The My Pokemon core
-// currently merges raw regional type + base species type; repair only Alola Vulpix UI.
+// Strictly the two approved Alola forms. No inference from a non-null forma_id.
+const regional={
+ 'vulpix':{species:'0037',form:10205},
+ 'ninetales':{species:'0038',form:10206}
+};
+function alolaSpecies(el){
+ const text=String(el?.textContent||'');
+ const match=text.match(/\b(vulpix|ninetales)\s*(?:\(alola\)|de alola)/i);
+ return match?regional[match[1].toLowerCase()]?.species||'':'';
+}
+function regionalSprite(species,shiny){
+ return `img/pokemon-png/sprites_${shiny?'shiny':'normal'}/${species}_a${shiny?'_s':''}.png`;
+}
+function setRegionalImage(img,species,shiny){
+ if(!img||!species)return;
+ const path=regionalSprite(species,shiny);
+ // Never use Kanto official-artwork fallback for a regional sprite.
+ img.removeAttribute('data-fallback');img.onerror=null;
+ if(img.getAttribute('src')!==path)img.setAttribute('src',path);
+}
 function fixAlolaRegionalVisuals(){
  const localLang=lang();
- function alolaSpecies(el){
-  const text=el?.textContent||'';
-  if(/vulpix\s*(?:\(alola\)|de alola)/i.test(text))return '0037';
-  if(/ninetales\s*(?:\(alola\)|de alola)/i.test(text))return '0038';
-  return '';
- }
  function fix(el,isShiny){
   if(!el)return;
   const species=alolaSpecies(el);
   if(!species)return;
   el.querySelectorAll('img').forEach(img=>{
-    if(!img.matches('.card-sprite, .detail-sprite, .recent-item img'))return;
-    const path=`img/pokemon-png/sprites_${isShiny?'shiny':'normal'}/${species}_a${isShiny?'_s':''}.png`;
-    if(img.getAttribute('src')!==path){img.setAttribute('src',path);img.removeAttribute('data-fallback');img.onerror=null;}
+    if(img.matches('.card-sprite, .detail-sprite, .recent-item img'))setRegionalImage(img,species,isShiny);
   });
   el.querySelectorAll('.chip').forEach(chip=>{
     if(/^(?:fire|fuego)$/i.test(chip.textContent.trim()))chip.remove();
@@ -80,22 +85,63 @@ function fixAlolaRegionalVisuals(){
  }
  document.querySelectorAll('#pokemonGrid .poke-card').forEach(el=>fix(el,!!el.classList.contains('shiny')));
  const detail=document.getElementById('pokemonDetail');
- if(detail&&alolaSpecies(detail.querySelector('.detail-hero'))){
-    fix(detail,!!detail.querySelector('.detail-hero .shiny-label'));
- }
+ const detailHero=detail?.querySelector('.detail-hero');
+ const detailSpecies=alolaSpecies(detailHero);
+ if(detailSpecies)fix(detail,!!detailHero.querySelector('.shiny-label'));
+
  document.querySelectorAll('#recentList .recent-item').forEach(el=>fix(el,!!el.classList.contains('recent-shiny')));
- // Native evolution confirmation: use Alola Ninetales sprite for the target.
+
+ // Final Alola form: the generic evolution service intentionally rejects forms.
+ // Keep its backend protection; just display the correct final-stage explanation.
+ if(detailSpecies==='0038'){
+  const status=detail.querySelector('#evoStatus');
+  if(status&&/formas alternativas aún no está habilitada|evolution of alternative forms|alternative forms.*not.*enabled/i.test(status.textContent||'')){
+   const message=localLang==='en'?'Ninetales (Alola) has reached its final evolution.':'Ninetales (Alola) ha alcanzado su evolución final.';
+   if(status.textContent!==message)status.textContent=message;
+  }
+ }
+
+ // The regular national evolution chain is not valid for a regional Vulpix.
+ // Show only the documented regional path; item eligibility remains server-owned.
+ if(detailSpecies==='0037'){
+  const chain=detail.querySelector('#evoChain');
+  if(chain&&chain.querySelector('.chain-steps')&&!chain.querySelector('[data-alola-v42-chain]')){
+   const shiny=!!detailHero.querySelector('.shiny-label');
+   const path1=regionalSprite('0037',shiny),path2=regionalSprite('0038',shiny);
+   const node=document.createElement('div');node.className='chain-steps';node.setAttribute('data-alola-v42-chain','');
+   node.innerHTML=`<div class="chain-step current"><img src="${path1}" alt="Vulpix (Alola)"><strong>Vulpix (Alola)</strong><small>${localLang==='en'?'Current':'Actual'}</small></div><span class="chain-arrow" aria-hidden="true">➜</span><div class="chain-step"><img src="${path2}" alt="Ninetales (Alola)"><strong>Ninetales (Alola)</strong><small>Ice Stone</small></div>`;
+   chain.replaceChildren(node);
+  }
+ }
+
+ // V4.2: both images in BOTH modal states, using form identity from the labels.
+ // Do not depend on selected detail: the successful evolution has already reselected Ninetales.
  const dialog=document.getElementById('collectionEvoDialog');
- if(dialog&&!dialog.hidden&&/Vulpix\s*\(Alola\)/i.test(dialog.textContent||'')){
-    const pair=dialog.querySelector('.evo-modal-pair');
-    if(pair){
-      const imgs=pair.querySelectorAll('img');
-      if(imgs.length>=2){
-        const shiny=!!detail?.querySelector('.detail-hero .shiny-label');
-        const path=`img/pokemon-png/sprites_${shiny?'shiny':'normal'}/0038_a${shiny?'_s':''}.png`;
-        if(imgs[1].getAttribute('src')!==path){imgs[1].src=path;imgs[1].removeAttribute('data-fallback');imgs[1].onerror=null;}
-      }
-    }
+ if(dialog&&!dialog.hidden){
+  const pair=dialog.querySelector('.evo-modal-pair, .evo-success-pair');
+  if(pair){
+   const cards=[...pair.children].filter(x=>x.querySelector?.('img'));
+   for(const card of cards){
+    const species=alolaSpecies(card.querySelector('strong'));
+    if(!species)continue;
+    const shiny=!!dialog.querySelector('.evo-shiny-tag') ||
+      /shiny/i.test(dialog.querySelector('#collectionEvoContent > p')?.textContent||'') ||
+      !!detailHero?.querySelector('.shiny-label');
+    setRegionalImage(card.querySelector('img'),species,shiny);
+   }
+  }
+  // Fresh server inspection is authoritative. Refresh an outdated inventory label
+  // when confirmation shows a different count for the same Vulpix Alola.
+  if(detailSpecies==='0037'&&pair?.classList.contains('evo-modal-pair')){
+   const req=dialog.querySelector('.evo-modal-requirement');
+   const status=detail?.querySelector('#evoStatus');
+   const fresh=(req?.textContent||'').match(/(?:Disponible|Owned)\s*:\s*(\d+)/i);
+   if(status&&fresh&&/Ice Stone/i.test(status.textContent||'')){
+    const old=status.textContent;
+    const updated=old.replace(/(Disponibles|Available)\s*:\s*\d+/i,(_,word)=>`${word}: ${fresh[1]}`);
+    if(updated!==old)status.textContent=updated;
+   }
+  }
  }
 }
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;update();fixAlolaRegionalVisuals()});}
@@ -108,7 +154,6 @@ function init(){
  for(const id of roots){const root=document.getElementById(id);if(!root)continue;
   new MutationObserver(schedule).observe(root,{childList:true,subtree:true,characterData:true});
  }
- // Observe only the evolution dialog so regional preview artwork stays accurate.
  new MutationObserver(mutations=>{
    if(mutations.some(m=>{
       const el=m.target;
