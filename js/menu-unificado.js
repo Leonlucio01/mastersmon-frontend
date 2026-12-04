@@ -63,3 +63,11 @@
  s.async=true;
  (document.head||document.documentElement).appendChild(s);
 })();
+
+/* V9.1: shared ambient music, independent from the map player. */
+(()=>{
+ const page=location.pathname.split('/').pop().toLowerCase();
+ if(['maps.html','index.html','visitor.html','login.html',''].includes(page)||window.MastersMonMusic||document.querySelector('script[src*="mastersmon-music.js"]'))return;
+ const css=document.createElement('link');css.rel='stylesheet';css.href='css/mastersmon-music.css?v=911';document.head.appendChild(css);
+ const script=document.createElement('script');script.src='js/mastersmon-music.js?v=911';document.head.appendChild(script);
+})();
