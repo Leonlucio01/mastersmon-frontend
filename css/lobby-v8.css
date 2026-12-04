@@ -183,3 +183,14 @@
 @media(max-width:1120px) and (min-width:961px){.world .recent{width:24%}.resources{gap:6px}}
 @media(max-width:960px){.world .recent{width:auto;max-width:none}.recent #recent{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.capture-picture{height:62px}.recent-row:nth-child(4) .capture-tooltip,.recent-row:nth-child(5) .capture-tooltip{left:auto;right:0;transform:none}.resources{gap:8px}.profile .stats img{width:23px;height:23px}}
 @media(max-width:640px){.recent #recent{gap:5px}.capture-picture{height:clamp(43px,13vw,66px)}.resources .wallet img{width:29px;height:29px}.resources .view-controls button{width:30px;height:30px}.capture-tooltip{font-size:12px}.profile .portrait{width:52px;height:52px}}
+
+/* V8.9.5: five equally sized capture tiles; isolate from legacy row rules. */
+.recent #recent{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:start;overflow:visible}
+.recent #recent .recent-row{display:block;position:relative;width:100%;min-width:0;min-height:0;height:auto;aspect-ratio:1;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+.recent #recent .capture-picture{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:auto;height:auto;min-width:0;min-height:0;margin:0;padding:3px;overflow:hidden;border-radius:9px}
+.recent #recent .capture-picture img{display:block;position:static;flex:none;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;image-rendering:pixelated;margin:0;padding:0;transform:none}
+.recent #recent .recent-row .capture-tooltip{left:50%;right:auto;transform:translateX(-50%);bottom:calc(100% + 8px)}
+.recent #recent .recent-row:nth-child(-n+2) .capture-tooltip{left:0;right:auto;transform:none}
+.recent #recent .recent-row:nth-child(n+4) .capture-tooltip{left:auto;right:0;transform:none}
+@media(min-width:961px){.profile .identity{margin-top:6px;padding:0}.profile .stats{margin-top:7px;padding-top:7px}.profile .stats span{padding:4px 2px}}
+@media(max-width:960px){.recent #recent{gap:6px}}
