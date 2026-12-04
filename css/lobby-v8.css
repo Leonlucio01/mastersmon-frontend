@@ -23,3 +23,118 @@
 @media(min-width:801px) and (max-height:700px){.profile{padding:7px 10px}.portrait{width:43px;height:43px}.stats img{width:17px;height:17px}.stats{margin-top:5px;padding-top:5px}.right{gap:5px;top:12%}.boss-art{height:12vh}.quick img{width:39px;height:39px}.capture-picture{width:35px;height:35px}.capture-picture img{width:32px;height:32px}.recent-row{min-height:39px;padding:3px 0}.recent{bottom:17%}}
 @media(max-width:800px){.profile,.recent{width:auto}.resources{justify-content:space-between}.wallet{border:0}.recent{padding:8px}.capture-type{display:none}.capture-picture{width:35px;height:35px}.capture-picture img{width:32px;height:32px}.recent-row{gap:5px}.boss-art{height:100px}.stats img{width:21px;height:21px}}
 .live-dot:not(.is-live){background:#a5adbb;box-shadow:none}
+
+/* V8.7 - premium SVG icons + responsive layout tuning */
+.world{container-type:inline-size}
+.stats img,.quick img,.dock img,.wallet img{image-rendering:auto}
+.dock a span,.quick span,.stats small{letter-spacing:.01em}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.quick a,.quick button{min-width:0}
+.quick span,.dock a span{display:block;text-align:center}
+.wallet{gap:8px}
+.wallet img{width:30px;height:30px}
+.resources{max-width:calc(100% - 4%)}
+.profile,.recent,.right,.music,.status{max-width:100%}
+
+@media (max-width:1480px){
+  .profile{width:22.5%}
+  .recent{width:21.5%}
+  .right{width:23.5%}
+  .stage{inset:7% 25.5% 16.5% 23.5%}
+  .dock{width:74%}
+  .music{width:21%}
+  .status{max-width:22%}
+}
+
+@media (max-width:1280px){
+  body{font-size:clamp(11px,1vw,17px)}
+  .profile{width:24%}
+  .recent{width:23%}
+  .right{width:24.5%;top:12.5%}
+  .stage{inset:7.5% 26% 17% 24%}
+  .brand{font-size:1.42em}
+  .dock{width:73%;gap:6px}
+  .dock img{width:clamp(38px,5vw,80px);height:clamp(38px,5vw,80px)}
+  .dock a span{font-size:.92em}
+  .quick img{width:48px;height:48px}
+  .boss-art{height:clamp(82px,15vh,150px)}
+  .music{width:23%}
+  .status{bottom:11%;font-size:.76em}
+}
+
+@media (max-width:1120px){
+  .profile{width:25.5%;padding:10px 12px}
+  .recent{width:24.5%}
+  .right{width:26%}
+  .stage{inset:8% 27% 18.5% 25%}
+  .portrait{width:44px;height:44px}
+  .stats img{width:20px;height:20px}
+  .stats small{font-size:.66em}
+  .capture-type{display:none}
+  .capture-picture{width:40px;height:40px}
+  .capture-picture img{width:34px;height:34px}
+  .quick img{width:44px;height:44px}
+  .dock{width:71%}
+  .dock a span{font-size:.86em}
+  .status{max-width:24%}
+  .music{width:24.5%}
+}
+
+@media (max-width:960px){
+  .world{height:auto;min-height:100dvh;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;overflow:visible;background-position:center top;background-attachment:fixed}
+  .profile,.resources,.stage,.right,.recent,.dock,.status,.music{position:relative;inset:auto;width:auto;max-width:none}
+  .profile,.resources,.stage,.dock,.status,.music{grid-column:1/-1}
+  .recent{grid-column:1;align-self:start}
+  .right{grid-column:2;align-self:start}
+  .resources{justify-content:space-between;flex-wrap:wrap}
+  .wallet{border-right:0;padding-right:0}
+  .stage{height:min(62vh,560px);min-height:360px;margin-top:2px}
+  #trainer{height:94%;max-width:70%}
+  .recent,.right{min-width:0}
+  .recent{padding:10px}
+  .right{display:grid;gap:10px}
+  .quick{gap:6px}
+  .quick img{width:42px;height:42px}
+  .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;justify-content:stretch}
+  .dock a{min-height:96px;padding:6px 2px;background:linear-gradient(transparent,#18354bc0)}
+  .dock img{width:56px;height:56px}
+  .dock a span{font-size:.88em}
+  .status{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.78em}
+  .music{display:flex;justify-content:space-between}
+  .music input{width:130px}
+}
+
+@media (max-width:640px){
+  .world{grid-template-columns:minmax(0,1fr);padding:12px}
+  .recent,.right{grid-column:1/-1}
+  .profile .brand{font-size:1.35em}
+  .identity{gap:8px}
+  .identity h1{font-size:1.03em}
+  .stats{gap:4px}
+  .stats b{font-size:1em}
+  .resources{gap:8px}
+  .resources>a,.resources>#logout,.locale button{font-size:.8em}
+  .stage{height:50vh;min-height:320px}
+  #trainer{max-width:76%}
+  .companion span{font-size:.62em;padding:2px 6px}
+  .recent-heading h2,.right h2{font-size:1em}
+  .boss-art{height:96px}
+  .quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quick img{width:38px;height:38px}
+  .quick span{font-size:.8em}
+  .dock{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .dock a{min-height:86px}
+  .dock img{width:50px;height:50px}
+  .dock a span{font-size:.8em}
+  .status,.music{font-size:.74em}
+}
+
+@media (max-width:460px){
+  .world{padding:10px}
+  .stage{height:44vh;min-height:280px}
+  #trainer{max-width:82%}
+  .dock{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wallet{width:100%;justify-content:flex-start}
+  .resources{justify-content:flex-start}
+}
