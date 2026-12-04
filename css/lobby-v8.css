@@ -138,3 +138,12 @@
   .wallet{width:100%;justify-content:flex-start}
   .resources{justify-content:flex-start}
 }
+/* V8.9.1 - adventure gateway and immersive controls */
+.adventure-portal{position:relative;isolation:isolate;overflow:hidden;min-height:132px;display:grid;align-content:end;gap:3px;background:#18354d}
+.portal-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10283fe8 0%,#10283f95 52%,#10283f22),url('../assets/lobby-v8/events/adventure-portal.svg') right center/cover no-repeat;pointer-events:none}
+.adventure-portal h2{margin:2px 0 7px;text-shadow:0 2px 5px #10243d}.adventure-portal .cta{background:linear-gradient(135deg,#b94b42,#8c223c);box-shadow:0 0 12px #ffc76d55,inset 0 1px #fff5}.adventure-portal:hover .cta{box-shadow:0 0 18px #ffd58caa}
+.notification-target{position:relative}.activity-badge{position:absolute;top:1px;right:14%;z-index:2;min-width:21px;height:21px;padding:0 4px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(#ed6260,#a51d39);border:1px solid #ffe2a0;color:white;font-size:12px;font-weight:800;box-shadow:0 2px 7px #10243d99}.activity-badge[hidden]{display:none}
+.view-controls{position:absolute;left:2%;top:35%;display:flex;flex-wrap:wrap;gap:5px;max-width:22%;z-index:5}.view-controls button{font-size:.76em;padding:5px 8px;background:#17354ddd;box-shadow:0 2px 6px #10243d66}.view-controls button[aria-pressed=true]{background:#e4c48b;color:#172f45}.view-controls #viewStatus:empty{display:none}.view-controls #viewStatus{background:#17354d;padding:4px;border-radius:4px;font-size:12px}
+.world.cinematic{height:100dvh;min-height:0;display:block;overflow:hidden;padding:0}.world.cinematic>.hud,.world.cinematic>.right,.world.cinematic>.dock{display:none!important}.world.cinematic .stage{position:absolute;inset:5% 19% 4%;height:auto;min-height:0;margin:0;width:auto}.world.cinematic .view-controls{position:absolute;left:auto;right:2%;top:2%;max-width:95%}.world.cinematic .companion span{display:none}
+@media(min-width:961px) and (max-height:700px){.adventure-portal{min-height:105px}.view-controls{top:38%}}
+@media(max-width:960px){.view-controls{position:relative;inset:auto;grid-column:1/-1;max-width:none;justify-content:center}.adventure-portal{min-height:120px}.world.cinematic .stage{inset:12% 2% 8%}}
