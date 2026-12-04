@@ -14,13 +14,17 @@ function spritePath(p){
 function sprite(img,p){img.alt=p.nombre||'Pokémon';const path=spritePath(p);if(!path){img.hidden=true;return;}img.onerror=()=>{img.onerror=null;img.hidden=true;};img.src=path;}
 const positions=[[13,5,25,29],[87,5,25,29],[19,14,22,26],[81,14,22,26],[31,10,19,23],[69,10,19,23]];
 function renderParty(){const root=$('companions');root.replaceChildren();const ranked=party.map((p,i)=>({p,i,flying:/flying|volador/.test([p.tipo,p.tipo_principal,p.tipo_secundario,p.tipo2].join(' ').toLowerCase())}));const slots=[[13,9,22,26],[87,9,22,26],[28,3,19,23],[72,3,19,23],[19,16,20,24],[81,16,20,24]];const ground=ranked.filter(x=>!x.flying),air=ranked.filter(x=>x.flying);const used=new Set();for(const a of air){const slot=[4,5,0,1,2,3].find(n=>!used.has(n));a.slot=slot;used.add(slot);}for(const a of ground){const slot=[0,1,2,3,4,5].find(n=>!used.has(n));a.slot=slot;used.add(slot);}for(const {p,i,flying,slot} of ranked){let [x,y,w,h]=slots[slot];if(flying)y+=24;const el=document.createElement('div');el.className='companion'+(p.es_shiny?' shiny':'')+(flying?' flying':' grounded');el.tabIndex=0;for(const [k,v] of Object.entries({x,y,w,h}))el.style.setProperty('--'+k,v+'%');el.style.setProperty('--delay',(-i*.55)+'s');const img=document.createElement('img');sprite(img,p);const name=document.createElement('span');name.textContent=(p.es_shiny?'✦ ':'')+p.nombre+(p.nivel!=null?' · '+t('Lv.','Nv.')+' '+p.nivel:'');el.setAttribute('aria-label',name.textContent);el.addEventListener('click',()=>el.focus());el.append(img,name);root.append(el);}}
-let captureSignature='',profileTeam='',balanceValue=null;
+let captureSignature='',previousCaptureCounts=null,profileTeam='',balanceValue=null;
+function captureKey(p){return JSON.stringify([p.usuario_pokemon_id||null,p.pokemon_id,p.variant_suffix||'',p.pokemon_name_api||'',p.es_shiny,p.entrenador_nombre||'',p.fecha_captura??p.created_at??p.captured_at??null]);}
 function renderCaptures(){
  const root=$('recent'), signature=JSON.stringify([lang,captures.slice(0,5)]);
  if(signature===captureSignature)return;captureSignature=signature;root.replaceChildren();
+ const oldCounts=previousCaptureCounts;const remaining=new Map(oldCounts||[]);previousCaptureCounts=new Map();for(const p of captures.slice(0,5)){const key=captureKey(p);previousCaptureCounts.set(key,(previousCaptureCounts.get(key)||0)+1);}
  if(!captures.length){root.textContent=t('No recent captures','Sin capturas recientes');return;}
  for(const p of captures.slice(0,5)){
   const row=document.createElement('button');row.type='button';row.className='recent-row'+(p.es_shiny?' recent-shiny':'');
+  const key=captureKey(p), count=remaining.get(key)||0;if(count)remaining.set(key,count-1);else if(oldCounts){row.classList.add('capture-new');row.addEventListener('animationend',()=>row.classList.remove('capture-new'),{once:true});}
+  const regional=/^(a|g|h|p|alola|alolan|galar|galarian|hisui|hisuian|paldea|paldean)$/i.test(String(p.variant_suffix||''))||/-(alola|galar|hisui|paldea)(-|$)/i.test(p.pokemon_name_api||'');if(regional)row.classList.add('capture-regional');
   const picture=document.createElement('span');picture.className='capture-picture';const img=document.createElement('img');sprite(img,p);picture.append(img);
   const tip=document.createElement('span');tip.className='capture-tooltip';const name=document.createElement('strong');name.textContent=(p.es_shiny?'✦ ':'')+p.nombre;
   const owner=document.createElement('small');owner.textContent=p.entrenador_nombre?t('Captured by: ','Capturado por: ')+p.entrenador_nombre:t('Community capture','Captura de la comunidad');

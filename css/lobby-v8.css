@@ -227,3 +227,46 @@
 @media(max-width:960px){.world .recent{width:auto;max-width:none}.recent #recent .capture-picture{height:clamp(38px,9vw,74px)}.capture-name{font-size:10px}.recent #recent .capture-caption .capture-type{font-size:8px}}
 @media(min-width:641px) and (max-width:960px){.recent #recent{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.recent #recent{gap:3px}.recent #recent .recent-row{padding:2px 1px}.capture-name{font-size:9px}}
+
+/* V8.9.7 - richer crystal capture cards, scoped to community panel */
+.world .recent{background:linear-gradient(145deg,#50778a,#71939e 60%,#507782);padding:10px 11px}
+.recent #recent{gap:5px;padding:8px 0 3px}
+.recent #recent .recent-row{--tile:#71848e;--edge:#bbcbd1;display:flex;justify-content:flex-start;padding:3px 2px 4px;background:radial-gradient(ellipse at 50% 30%,var(--tile) 0%,#496a73 90%);border:1px solid var(--edge);box-shadow:inset 0 1px #ffffff38,0 2px 4px #233c4533;color:#fff;gap:0}
+.recent #recent .recent-row:is([data-type=bug],[data-type=bicho]){--tile:#537a60;--edge:#97c88a}
+.recent #recent .recent-row:is([data-type=grass],[data-type=planta]){--tile:#478473;--edge:#8ed3af}
+.recent #recent .recent-row:is([data-type=poison],[data-type=veneno]){--tile:#76628e;--edge:#c2a3e0}
+.recent #recent .recent-row:is([data-type=normal]){--tile:#71848e;--edge:#bbcbd1}
+.recent #recent .recent-row:is([data-type=fighting],[data-type=lucha]){--tile:#92705b;--edge:#eac77a}
+.recent #recent .recent-row:is([data-type=fire],[data-type=fuego]){--tile:#ab6550;--edge:#f1b580}
+.recent #recent .recent-row:is([data-type=water],[data-type=agua]){--tile:#507c9e;--edge:#a1d5ef}
+.recent #recent .recent-row:is([data-type=ice],[data-type=hielo]){--tile:#63999e;--edge:#c3f0ed}
+.recent #recent .recent-row:is([data-type=flying],[data-type=volador]){--tile:#7585a6;--edge:#c4d1ee}
+.recent #recent .recent-row:is([data-type=electric],[data-type=electrico]){--tile:#9c8949;--edge:#f5de8c}
+.recent #recent .recent-row:is([data-type=psychic],[data-type=psiquico]){--tile:#9b648a;--edge:#eac0dc}
+.recent #recent .recent-row:is([data-type=fairy],[data-type=hada]){--tile:#a47794;--edge:#efc4e0}
+.recent #recent .recent-row:is([data-type=dragon]){--tile:#76699b;--edge:#c7b6ef}
+.recent #recent .recent-row:is([data-type=ghost],[data-type=fantasma]){--tile:#75658e;--edge:#c0a7dd}
+.recent #recent .recent-row:is([data-type=dark],[data-type=siniestro]){--tile:#746b70;--edge:#bcb0b8}
+.recent #recent .recent-row:is([data-type=ground],[data-type=tierra]){--tile:#9a805c;--edge:#e4c999}
+.recent #recent .recent-row:is([data-type=rock],[data-type=roca]){--tile:#8b8069;--edge:#d9c8a0}
+.recent #recent .recent-row:is([data-type=steel],[data-type=acero]){--tile:#798b96;--edge:#cadbe1}
+
+.recent #recent .capture-picture{height:clamp(50px,5.3vw,88px);display:grid;place-items:center;background:radial-gradient(ellipse,#ffffff30,transparent 68%);overflow:hidden}
+.recent #recent .capture-picture img{width:100%;height:100%;object-fit:contain;transform:scale(1.35);image-rendering:pixelated;filter:drop-shadow(0 3px 2px #273b4244)}
+.recent #recent .capture-picture img[hidden]{display:none}
+.recent #recent .capture-caption{gap:3px;padding:2px 0 0}
+.recent #recent .capture-name{color:#fff;font-size:clamp(9px,.72vw,13px);text-shadow:0 1px 2px #30434b;line-height:1.2}
+.recent #recent .capture-caption .capture-type{background:#ffffff18;border:1px solid var(--edge);color:#fff;padding:2px 3px;font-weight:700}
+.recent #recent .capture-rarity{color:#ffe5a0;text-shadow:0 1px 2px #564629;min-height:11px;font-size:9px}
+.recent #recent .recent-shiny{background:radial-gradient(ellipse at 50% 27%,#b99a61,var(--tile) 55%,#526b70);border-color:#ffe19a;box-shadow:inset 0 0 9px #ffdd8355,0 0 7px #ffdc8066}
+.recent #recent .recent-shiny .capture-picture:after{color:#ffe5a0;text-shadow:0 0 6px #ffbd44;z-index:2}
+.recent #recent .capture-new{animation:captureEnter897 .55s ease-out both}
+.recent #recent .capture-new.recent-shiny{animation:captureGold897 .9s ease-out both}
+.recent #recent .capture-new.capture-regional:not(.recent-shiny){animation:captureRegional897 .8s ease-out both}
+@keyframes captureEnter897{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes captureGold897{from{opacity:.65;box-shadow:0 0 20px #ffe3a0}to{opacity:1;box-shadow:0 0 7px #ffdc8066}}
+@keyframes captureRegional897{from{opacity:.65;box-shadow:0 0 16px #d0f4ff}to{opacity:1;box-shadow:0 2px 4px #233c4533}}
+@media(min-width:961px) and (max-width:1280px){.recent #recent .capture-picture{height:clamp(38px,4.6vw,62px)}}
+@media(max-width:960px){.recent #recent .capture-picture{height:clamp(42px,10vw,82px)}.recent #recent .capture-name{font-size:10px}}
+@media(max-width:380px){.recent #recent .capture-picture{height:45px}.recent #recent .capture-name{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.recent #recent .capture-new{animation:none!important}}
