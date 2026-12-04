@@ -194,3 +194,36 @@
 .recent #recent .recent-row:nth-child(n+4) .capture-tooltip{left:auto;right:0;transform:none}
 @media(min-width:961px){.profile .identity{margin-top:6px;padding:0}.profile .stats{margin-top:7px;padding-top:7px}.profile .stats span{padding:4px 2px}}
 @media(max-width:960px){.recent #recent{gap:6px}}
+
+/* V8.9.6 - community cards, light crystal palette, no dark blue tiles */
+.world .recent{width:24%;padding:11px 12px;background:linear-gradient(145deg,#527c89f7,#83a4a9f5 55%,#527985f7);color:#fff9ef}
+.capture-subtitle{margin:5px 0 0;font-size:.72em;color:#fff;line-height:1.2;text-shadow:0 1px 2px #36545b}
+.recent #recent{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:stretch;padding:7px 0 2px}
+.recent #recent .recent-row{--tile:#c9d6d8;--edge:#a8c0c0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;aspect-ratio:auto;min-height:0;padding:3px 2px 4px;border:1px solid var(--edge);border-radius:9px;background:linear-gradient(155deg,#ffffff65,transparent 55%),linear-gradient(0deg,var(--tile),#e8f0eb);color:#203c40;box-shadow:inset 0 1px #ffffff90,0 2px 4px #294d4d44;transition:box-shadow .18s,border-color .18s}
+.recent #recent .recent-row:is([data-type=bug],[data-type=bicho]){--tile:#b4cf9d;--edge:#8fae72}
+.recent #recent .recent-row:is([data-type=grass],[data-type=planta]){--tile:#9ccdb8;--edge:#76b29a}
+.recent #recent .recent-row:is([data-type=poison],[data-type=veneno]){--tile:#c5afd9;--edge:#ac91ca}
+.recent #recent .recent-row:is([data-type=normal]){--tile:#d4d1c4;--edge:#bcb7a7}
+.recent #recent .recent-row:is([data-type=fighting],[data-type=lucha],[data-type=fire],[data-type=fuego]){--tile:#e6b49b;--edge:#d4a48a}
+.recent #recent .recent-row:is([data-type=water],[data-type=agua],[data-type=ice],[data-type=hielo],[data-type=flying],[data-type=volador]){--tile:#b0dbe5;--edge:#85bdce}
+.recent #recent .recent-row:is([data-type=electric],[data-type=electrico]){--tile:#e9d38a;--edge:#c9b36d}
+.recent #recent .recent-row:is([data-type=psychic],[data-type=psiquico],[data-type=fairy],[data-type=hada]){--tile:#e7bddb;--edge:#c69cbf}
+.recent #recent .recent-row:is([data-type=dragon],[data-type=ghost],[data-type=fantasma],[data-type=dark],[data-type=siniestro]){--tile:#b9b4d1;--edge:#9994b6}
+.recent #recent .recent-row:is([data-type=ground],[data-type=tierra],[data-type=rock],[data-type=roca]){--tile:#d9c5a5;--edge:#bda67e}
+.recent #recent .recent-row:is([data-type=steel],[data-type=acero]){--tile:#c4d0d4;--edge:#a3b5be}
+.recent #recent .capture-picture{position:relative;inset:auto;display:grid;place-items:center;width:100%;height:clamp(45px,5vw,82px);padding:0;border:0;background:none;box-shadow:none;overflow:hidden;border-radius:5px}
+.recent #recent .capture-picture img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.recent #recent .capture-picture img[hidden]{display:none}
+.capture-caption{display:grid;justify-items:center;gap:3px;min-width:0;padding:2px 0 0}
+.capture-name{display:block;width:100%;font-size:clamp(9px,.69vw,12px);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#213c40;text-shadow:0 1px #fff8}
+.recent #recent .capture-caption .capture-type{display:block;max-width:100%;font-size:clamp(7px,.53vw,10px);line-height:1.1;padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white}
+.capture-rarity{min-height:12px;font-size:9px;color:#765217;font-weight:800;white-space:nowrap;line-height:1}
+.recent #recent .recent-shiny{border-color:#ffe19a;background:linear-gradient(145deg,#fff6d5,var(--tile));box-shadow:inset 0 0 0 1px #fff4cb,0 0 8px #ffdf8a88}
+.recent #recent .recent-shiny .capture-picture:after{top:1px;right:3px;color:#ad7721;text-shadow:0 1px #fff9}
+.recent #recent .recent-row:hover,.recent #recent .recent-row:focus-visible,.recent #recent .recent-row[aria-expanded=true]{border-color:#ffe2a0;box-shadow:0 0 10px #ffe0a099}
+.recent #recent .recent-row:hover .capture-picture,.recent #recent .recent-row:focus-visible .capture-picture,.recent #recent .recent-row[aria-expanded=true] .capture-picture{box-shadow:none;border:0}
+.recent #recent .capture-tooltip{background:linear-gradient(145deg,#527985,#77959c);border-color:#f4d58f;text-shadow:0 1px #34545d}
+@media(min-width:961px) and (max-width:1280px){.world .recent{width:24%;padding:8px}.recent #recent{gap:3px}.recent #recent .recent-row{padding:2px 1px}.recent #recent .capture-picture{height:clamp(36px,4.6vw,60px)}}
+@media(max-width:960px){.world .recent{width:auto;max-width:none}.recent #recent .capture-picture{height:clamp(38px,9vw,74px)}.capture-name{font-size:10px}.recent #recent .capture-caption .capture-type{font-size:8px}}
+@media(min-width:641px) and (max-width:960px){.recent #recent{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:380px){.recent #recent{gap:3px}.recent #recent .recent-row{padding:2px 1px}.capture-name{font-size:9px}}

@@ -26,7 +26,11 @@ function renderCaptures(){
   const owner=document.createElement('small');owner.textContent=p.entrenador_nombre?t('Captured by: ','Capturado por: ')+p.entrenador_nombre:t('Community capture','Captura de la comunidad');
   tip.append(name,owner);const type=String(p.tipo_principal??p.tipo??'').split(/[\/,;|]/)[0].trim();
   if(type){const chip=document.createElement('span');chip.className='capture-type';chip.dataset.type=type.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');chip.textContent=type;tip.append(chip);}
-  row.setAttribute('aria-label',name.textContent+' — '+owner.textContent+(type?' — '+type:''));row.setAttribute('aria-expanded','false');row.append(picture,tip);
+  row.setAttribute('aria-label',name.textContent+' — '+owner.textContent+(type?' — '+type:''));row.setAttribute('aria-expanded','false');const caption=document.createElement('span');caption.className='capture-caption';
+  const label=document.createElement('strong');label.className='capture-name';label.textContent=p.nombre;caption.append(label);
+  if(type){const visibleType=document.createElement('span');visibleType.className='capture-type';visibleType.dataset.type=type.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');visibleType.textContent=type;row.dataset.type=visibleType.dataset.type;caption.append(visibleType);}
+  const rarity=document.createElement('small');rarity.className='capture-rarity';rarity.textContent=p.es_shiny?'✦ Shiny':'';caption.append(rarity);
+  row.append(picture,caption,tip);
   row.addEventListener('click',()=>{const open=row.getAttribute('aria-expanded')!=='true';root.querySelectorAll('[aria-expanded=true]').forEach(el=>el.setAttribute('aria-expanded','false'));row.setAttribute('aria-expanded',String(open));});
   row.addEventListener('blur',()=>row.setAttribute('aria-expanded','false'));row.addEventListener('keydown',e=>{if(e.key==='Escape'){row.setAttribute('aria-expanded','false');row.blur();}});root.append(row);
  }
