@@ -22,21 +22,16 @@ function renderCaptures(){
  const oldCounts=previousCaptureCounts;const remaining=new Map(oldCounts||[]);previousCaptureCounts=new Map();for(const p of captures.slice(0,5)){const key=captureKey(p);previousCaptureCounts.set(key,(previousCaptureCounts.get(key)||0)+1);}
  if(!captures.length){root.textContent=t('No recent captures','Sin capturas recientes');return;}
  for(const p of captures.slice(0,5)){
-  const row=document.createElement('button');row.type='button';row.className='recent-row'+(p.es_shiny?' recent-shiny':'');
+  const row=document.createElement('div');row.className='recent-row'+(p.es_shiny?' recent-shiny':'');
   const key=captureKey(p), count=remaining.get(key)||0;if(count)remaining.set(key,count-1);else if(oldCounts){row.classList.add('capture-new');row.addEventListener('animationend',()=>row.classList.remove('capture-new'),{once:true});}
   const regional=/^(a|g|h|p|alola|alolan|galar|galarian|hisui|hisuian|paldea|paldean)$/i.test(String(p.variant_suffix||''))||/-(alola|galar|hisui|paldea)(-|$)/i.test(p.pokemon_name_api||'');if(regional)row.classList.add('capture-regional');
   const picture=document.createElement('span');picture.className='capture-picture';const img=document.createElement('img');sprite(img,p);picture.append(img);
-  const tip=document.createElement('span');tip.className='capture-tooltip';const name=document.createElement('strong');name.textContent=(p.es_shiny?'✦ ':'')+p.nombre;
-  const owner=document.createElement('small');owner.textContent=p.entrenador_nombre?t('Captured by: ','Capturado por: ')+p.entrenador_nombre:t('Community capture','Captura de la comunidad');
-  tip.append(name,owner);const type=String(p.tipo_principal??p.tipo??'').split(/[\/,;|]/)[0].trim();
-  if(type){const chip=document.createElement('span');chip.className='capture-type';chip.dataset.type=type.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');chip.textContent=type;tip.append(chip);}
-  row.setAttribute('aria-label',name.textContent+' — '+owner.textContent+(type?' — '+type:''));row.setAttribute('aria-expanded','false');const caption=document.createElement('span');caption.className='capture-caption';
+  const type=String(p.tipo_principal??p.tipo??'').split(/[\/,;|]/)[0].trim();
+  row.setAttribute('aria-label',(p.es_shiny?'Shiny ':'')+p.nombre+(type?' — '+type:''));const caption=document.createElement('span');caption.className='capture-caption';
   const label=document.createElement('strong');label.className='capture-name';label.textContent=p.nombre;caption.append(label);
   if(type){const visibleType=document.createElement('span');visibleType.className='capture-type';visibleType.dataset.type=type.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');visibleType.textContent=type;row.dataset.type=visibleType.dataset.type;caption.append(visibleType);}
   const rarity=document.createElement('small');rarity.className='capture-rarity';rarity.textContent=p.es_shiny?'✦ Shiny':'';caption.append(rarity);
-  row.append(picture,caption,tip);
-  row.addEventListener('click',()=>{const open=row.getAttribute('aria-expanded')!=='true';root.querySelectorAll('[aria-expanded=true]').forEach(el=>el.setAttribute('aria-expanded','false'));row.setAttribute('aria-expanded',String(open));});
-  row.addEventListener('blur',()=>row.setAttribute('aria-expanded','false'));row.addEventListener('keydown',e=>{if(e.key==='Escape'){row.setAttribute('aria-expanded','false');row.blur();}});root.append(row);
+  row.append(picture,caption);root.append(row);
  }
 }
 function renderProfileMeta(){const colors={red:['Red','Rojo'],blue:['Blue','Azul'],green:['Green','Verde']};const color=colors[profileTeam];$('teamColor').textContent=profileTeam?t('Team ','Equipo ')+(color?color[lang==='es'?1:0]:profileTeam):'';$('teamColor').dataset.team=profileTeam;$('balance').textContent=fmt(balanceValue);document.querySelector('.wallet').title=t('Pokédollars','Pokédólares');document.querySelector('.wallet').setAttribute('aria-label',t('Pokédollars','Pokédólares'));$('appearance').title=t('Change trainer','Cambiar entrenador');$('appearance').setAttribute('aria-label',$('appearance').title);for(const code of ['en','es'])$(code).setAttribute('aria-pressed',String(lang===code));}

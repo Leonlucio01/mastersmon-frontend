@@ -289,3 +289,6 @@
 @media(max-width:960px){.profile .stats img{width:29px;height:29px}.quick img{width:48px;height:48px}.recent #recent .capture-picture{height:clamp(42px,9vw,78px)}}
 @media(max-width:460px){.quick img{width:44px;height:44px}.recent #recent .capture-picture{height:46px}}
 @media(prefers-reduced-motion:reduce){.dock a:is(:hover,:focus-visible) img{transform:none}}
+
+/* V9.0: informational capture cards, no tooltip */
+.recent #recent .recent-row{cursor:default}.recent #recent .capture-tooltip{display:none!important}
