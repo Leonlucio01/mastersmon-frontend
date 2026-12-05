@@ -54,3 +54,35 @@ body::before{background:linear-gradient(180deg,#092b4730,#092b4755)}
 @media(max-width:1000px),(max-height:649px){.cards:not(.list){grid-template-rows:none;grid-auto-rows:180px}.sanctuary{height:auto;min-height:100dvh}.workspace{display:flex!important}.collection{min-height:0}}
 @media(max-width:760px){.cards:not(.list){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:175px}.sanctuary{padding:8px 8px 48px}.top{flex-wrap:wrap}.collection .tools select{max-width:none;flex:1 1 115px}.collection .tools input{flex:1 1 100%}.metrics{margin-left:0}.collection{padding:8px}.card-name{font-size:12px}.collection .variants button{flex:1 1 28%}}
 @media(max-width:420px){.cards:not(.list){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V4.4 Premium Polish: preserve the habitat and keep the sprite in front. */
+.collection .tools input{flex:1 1 190px;max-width:460px;min-width:140px}
+.collection .tools select{flex:1 1 auto;max-width:190px}
+.collection .tools button{min-height:34px}
+.collection .tools select,.collection .tools input{min-height:34px}
+.collection .tools select:focus-visible,.collection .tools input:focus-visible{outline-color:#94722f}
+.cards:not(.list){padding:3px;gap:11px}
+.cards:not(.list) .poke{border-radius:12px;background:radial-gradient(ellipse at 50% 32%,#fffef5 0%,color-mix(in srgb,var(--type) 30%,#f4f0e5) 72%,color-mix(in srgb,var(--type) 45%,#d9dfd5));box-shadow:inset 0 0 0 2px #ffffff90,0 2px 5px #183b462b}
+.cards:not(.list) .poke.shiny{border-color:#c99a37;box-shadow:inset 0 0 0 2px #fff1bc,0 2px 5px #a77c3040}
+.card-identity{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.dex-number{color:#49636a;font-size:10px;font-weight:700}
+.level-badge{font-size:10px;line-height:1.1;padding:2px 6px;border-radius:9px;border:1px solid #b8a16b;background:linear-gradient(#fff8e7,#e4d7b4);color:#5c482a;font-weight:750}
+.cards:not(.list) .card-open{padding:5px 8px 7px;gap:2px;filter:none}
+.cards:not(.list) .card-open .habitat-stage .habitat-sprite{width:96%;height:100%;bottom:17%;transform:translateX(-50%) scale(1.12);transform-origin:50% 100%;filter:drop-shadow(0 4px 2px #233c385f)}
+.cards:not(.list) .habitat-stage{overflow:visible}
+.cards:not(.list) .card-name{position:relative;z-index:2}
+.cards:not(.list) .card-top{position:relative;z-index:3}
+.fav{z-index:4;box-shadow:0 1px 3px #3c45342a;transition:background .15s,color .15s}
+.fav.active{background:linear-gradient(#fff1b9,#dfb65d);color:#79501a;border-color:#b98b37}
+.cards:not(.list) .poke.shiny .habitat-stage::after{content:'\2726';position:absolute;top:8%;right:13%;color:#a87b25;font-size:17px;text-shadow:0 0 6px #fff2a0;opacity:.65;pointer-events:none;z-index:2}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.cards:not(.list) .poke{transition:transform .18s ease,box-shadow .18s ease}
+.cards:not(.list) .habitat-sprite{transition:transform .18s ease,filter .18s ease}
+.cards:not(.list) .poke:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px #fff9,0 4px 9px #193b4640}
+.cards:not(.list) .poke:hover .habitat-stage .habitat-sprite{transform:translateX(-50%) translateY(-3px) scale(1.12);filter:drop-shadow(0 5px 2px #263b3d77)}
+.cards:not(.list) .poke.shiny:hover{box-shadow:inset 0 0 0 2px #fff1bc,0 0 8px #deb54d9c}
+.cards:not(.list) .poke.shiny:hover .habitat-stage::after{animation:premium-sparkle .65s ease-out 1}
+@keyframes premium-sparkle{50%{opacity:1;transform:scale(1.35)}}
+}
+@media(max-width:1250px){.collection .tools input{max-width:none}.collection .tools select{max-width:none}}
+@media(max-width:760px){.collection .tools input{flex-basis:100%}.cards:not(.list){gap:7px;padding:2px}.cards:not(.list) .card-open .habitat-stage .habitat-sprite{transform:translateX(-50%) scale(1.02)}.card-identity{gap:3px}.level-badge{padding:2px 4px}}
