@@ -101,3 +101,41 @@ body::before{background:linear-gradient(180deg,#092b4730,#092b4755)}
 .card-identity{gap:4px}
 .dex-number{font-size:9px}
 @media(max-width:760px){.cards:not(.list) .card-open .habitat-stage .habitat-sprite{transform:translateX(-50%) scale(1.01)}.cards:not(.list) .poke:hover .habitat-stage .habitat-sprite{transform:translateX(-50%) translateY(-1px) scale(1.04)}}
+
+/* V4.6 - Final collection refinements and detail presentation */
+@media(min-width:1251px){.collection .tools input{max-width:none;flex:2 1 220px}.collection .tools select{max-width:none;flex:1 1 110px}.collection .tools button{flex:0 0 auto}}
+.collection .variants .variant-art{height:27px;width:33px;vertical-align:middle;flex:none}
+.collection .variants button{display:flex;align-items:center;justify-content:center;gap:5px}
+.dex-number,.level-badge{font-size:10px}
+/* Dialogs use the same ivory and teal visual language as the collection. */
+#detail.modal{width:min(820px,94vw);padding:17px 20px;background:linear-gradient(145deg,#fff9ed,#e4ece7);color:#173e4d;border:1px solid #d5b675;box-shadow:inset 0 0 0 3px #c3a76b44,0 14px 50px #092b4388;color-scheme:light}
+#detail.modal h2,#detail.modal h3{color:#173e4d}
+#detail.modal header{border-bottom-color:#d4bb83}
+#detail.modal header button{background:#204e60;color:#fff4d9}
+#detail .detail-hero{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:center;background:radial-gradient(ellipse at 25% 40%,#fffdf3,color-mix(in srgb,var(--detail-type) 25%,#e8ece2));border:1px solid #b9c3b4;border-radius:12px;padding:10px 18px}
+#detail .detail-habitat{height:185px;position:relative;isolation:isolate;min-width:0}
+#detail .detail-habitat img{position:absolute;object-fit:contain;max-width:100%;max-height:none}
+#detail .detail-habitat .detail-habitat-art{inset:0;width:100%;height:100%;image-rendering:auto;object-position:center bottom}
+#detail .detail-habitat .detail-habitat-sprite{left:50%;bottom:19%;width:90%;height:88%;transform:translateX(-50%);object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 4px 2px #263b3d66)}
+#detail .detail-hero-copy h3{font-size:clamp(22px,3vw,30px);margin-bottom:5px;overflow-wrap:anywhere}
+#detail .detail-hero-copy .chips{justify-content:flex-start;margin-top:8px}
+#detail .tag{color:#946b22;margin-top:5px}
+#detail .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#detail .tabs button{background:#245363;color:#fff4d9;padding:9px 3px;font-weight:600}
+#detail .tabs button[aria-pressed=true]{background:linear-gradient(#fff0c3,#e1c17a);color:#4d391c;border-color:#b58b3e}
+#detail .facts div,#detail .move,#detail .chain div,#detail .detail-health,#detail .detail-stat-values>div{background:#fffdf5;border:1px solid #c6c8b6;border-radius:8px;color:#173e4d;padding:10px}
+#detail .facts small,#detail .move small,#detail .detail-stat-values small{color:#49636a}
+#detail .facts strong{display:block;margin-top:3px;overflow-wrap:anywhere}
+#detail .detail-health{display:grid;grid-template-columns:1fr auto;gap:7px}
+#detail .health-track{grid-column:1/-1;height:8px;border-radius:10px;background:#dbe3d8;overflow:hidden}
+#detail .health-track i{display:block;height:100%;background:linear-gradient(90deg,#397b54,#91bb69);border-radius:inherit}
+#detail .detail-stat-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+#detail .detail-stat-values strong{display:block;font-size:20px;margin-top:3px}
+#detail .move-description{display:flex;align-items:center;gap:9px;min-width:0}
+#detail .move-element{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--move-color);color:white;text-shadow:0 1px 2px #203a46;font-size:17px}
+#detail .move button,#detail .move select,#detail #retryMoves,#detail #retryEvo{background:#245363;color:#fff4d9}
+#detail .chain{justify-content:center;gap:10px}
+#detail .chain div{min-width:100px;text-align:center}
+#detail .chain div small{color:#566d72}
+#detail .cta{color:#fff4d9}
+@media(max-width:540px){#detail.modal{padding:12px}#detail .detail-hero{grid-template-columns:minmax(0,1fr);gap:7px;padding:8px}#detail .detail-habitat{height:145px}#detail .detail-hero-copy{text-align:center}#detail .detail-hero-copy .chips{justify-content:center}#detail .tabs button{font-size:11px;overflow-wrap:anywhere}#detail .move{flex-wrap:wrap}#detail .detail-stat-values{gap:4px}#detail .detail-stat-values>div{padding:6px}}
