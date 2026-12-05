@@ -15,3 +15,30 @@ button,input,select{border-color:#c9e6e6a0;background:linear-gradient(160deg,#16
 @media(max-height:679px) and (min-width:731px){.sanctuary{min-height:650px}.cards{overflow:auto}}
 @media(max-width:1050px){.workspace{grid-template-columns:120px minmax(0,1fr) 140px}.gen-emblem{min-width:19px}.generations button{font-size:11px;padding:3px}.sanctuary{min-height:650px}.cards{overflow:auto}}
 @media(max-width:730px){.sanctuary{height:auto;min-height:100dvh;padding:8px 8px 58px}.workspace{display:flex}.generations button{justify-content:center;flex-direction:column}.cards{grid-auto-rows:155px}.card-open img{height:0;max-height:none}.card-name{font-size:12px}.top h1{white-space:normal}.variants button{white-space:normal}.type i{font-size:23px}}
+/* V3.2: original artwork, separate live labels, lightweight static WebP assets. */
+html[data-season=christmas] body{background-image:url('../assets/collection-v3/backgrounds/christmas.webp')}
+body::before{background:linear-gradient(180deg,#092b4730,#092b4755)}
+.crystal{border:1px solid #e9d49f;box-shadow:inset 0 0 0 3px #a3dfff26,inset 0 0 18px #78cfff30,0 3px 10px #092b4d80}
+.generations,.elements{background:linear-gradient(155deg,#16435de8,#124765ec);position:relative}
+.generations h2,.elements h2{font-size:clamp(15px,1.35vw,23px);white-space:nowrap;margin:0 0 6px;padding-bottom:8px;background:url('../assets/collection-v3/decorations/divider.webp') center bottom/95% 8px no-repeat}
+.generations h2::before,.generations h2::after,.elements h2::before,.elements h2::after{content:none}
+.generations button{gap:7px;padding:2px 5px;overflow:hidden;font-size:clamp(10px,1.05vw,16px);background:linear-gradient(100deg,#183c58,#1a5672)}
+.generations button[aria-pressed=true]{background:linear-gradient(#ffeabb,#cda45b);color:#342819}
+.gen-art{width:clamp(32px,4vw,64px);height:100%;max-height:51px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 2px #081e36)}
+.generations button span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.type{position:relative;gap:1px;overflow:hidden;padding:2px;justify-content:center;background:linear-gradient(155deg,#15435f,#0e304b);font-size:clamp(9px,.82vw,13px)}
+.type-art{display:block;flex:1 1 0;min-height:0;height:0;width:100%;max-width:83px;object-fit:contain;filter:drop-shadow(0 1px 2px #10283d)}
+.type span{flex:none;line-height:1.2}.type[aria-pressed=true]{background:linear-gradient(#f8e4aa,#c99743)}
+.variants button{display:flex;align-items:center;justify-content:center;gap:5px;padding:2px 5px;min-height:32px}.variant-art{width:25px;height:25px;object-fit:contain;flex:none}.variants button:disabled{opacity:.78}
+.collection{background:linear-gradient(145deg,#15425de8,#246d8ce8 65%,#174863ed);position:relative}
+.poke{border-color:#c0e0e5;box-shadow:inset 0 0 0 2px #d2edff30,inset 0 0 20px #c6f4ff22,0 2px 5px #071d35a0;--crest:url('../assets/collection-v3/frames/normal.webp');background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--type) 64%,#b9d8dd),color-mix(in srgb,var(--type) 36%,#183a51) 85%)}
+.poke.shiny{--crest:url('../assets/collection-v3/frames/shiny.webp');border-color:#ffdf8a;box-shadow:inset 0 0 0 2px #ffe5a33a,inset 0 0 20px #ffe09b50,0 0 5px #ffd48b60}
+.poke::before{background:var(--crest) center -2px/45% auto no-repeat,radial-gradient(ellipse at 50% 48%,#ffffff30,transparent 60%);opacity:.95}
+.card-open{padding:6px 8px 7px;gap:2px}.card-top{z-index:2}.card-open img{transform:scale(1.48);max-width:100%;filter:drop-shadow(0 4px 2px #08243965)}.card-name{font-size:clamp(12px,1.15vw,19px)}
+.paging::before,.paging::after{height:11px;background:url('../assets/collection-v3/decorations/divider.webp') center/100% 100% no-repeat}
+.top{background:linear-gradient(90deg,#0e3559ed,#20597bdf,#103c59ed)}
+.cards.list .poke::before{background:none}.cards.list .card-open img{transform:none}.cards.list .card-top{z-index:auto}
+@media(max-width:1050px){.gen-art{width:32px}.generations button{gap:3px}.variants button{gap:2px}.variant-art{width:18px;height:18px}}
+@media(max-width:730px){.gen-art{height:38px;width:42px}.generations button span{white-space:normal}.type-art{height:36px;flex:none}.card-open img{transform:scale(1.2)}.variants button{min-width:80px}.generations h2,.elements h2{white-space:normal}}
+.poke[data-variant=bronze]{--crest:url('../assets/collection-v3/frames/bronze.webp')}.poke[data-variant=silver]{--crest:url('../assets/collection-v3/frames/silver.webp')}.poke[data-variant=golden]{--crest:url('../assets/collection-v3/frames/golden.webp')}
+.top::after{content:'';position:absolute;top:0;left:0;width:42px;height:28px;background:url('../assets/collection-v3/decorations/corner.webp') left top/contain no-repeat;pointer-events:none}.top{position:relative}
