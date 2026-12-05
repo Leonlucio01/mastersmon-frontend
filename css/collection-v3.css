@@ -207,3 +207,22 @@ body::before{background:linear-gradient(180deg,#092b4730,#092b4755)}
 #evolution #backEvo:disabled{opacity:.55}#evolution .evo-item-icon{width:42px;height:42px;object-fit:contain;image-rendering:pixelated}#evolution .evo-item-icon[hidden]{display:none}
 #detail .xp-progress-caption{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:#456354}#detail .xp-panel{gap:4px}
 @media(min-width:801px) and (min-height:650px){#detail .unified-tab.moves-tab{display:flex;flex-direction:column;overflow:hidden;flex:1;min-height:0}#detail .moves-tab .move-columns{flex:1;min-height:0;display:grid;overflow:hidden}#detail .moves-tab .move-columns>section{display:flex;flex-direction:column;min-height:0;min-width:0}#detail .moves-tab .move-columns>section>*{flex-shrink:0}#detail .moves-tab .available-scroll{flex:1 1 0;min-height:0;max-height:none;overflow:auto}#detail .moves-tab .move-feedback{position:static;flex:none;margin:4px 0 0;min-height:30px}#detail .moves-tab .move-feedback[hidden]{display:block!important;visibility:hidden}#detail .moves-tab .move-feedback.failed{visibility:visible}}
+
+/* V4.9.4: stretch the grid row so the inner scroll area receives a real height. */
+@media(min-width:801px) and (min-height:650px){
+ #detail .moves-tab .move-columns{align-items:stretch;grid-template-rows:minmax(0,1fr)}
+ #detail .moves-tab .move-columns>section{align-self:stretch}
+ #detail .moves-tab .move-columns>section:first-child{overflow:auto}
+ #detail .moves-tab .move-columns>section>.available-scroll{flex:1 1 0;min-height:0;overflow-y:auto}
+}
+#detail .move-description>div{min-width:0}
+#detail .move-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:3px}
+#detail .move-type-pill{display:inline-block;padding:2px 7px;border-radius:10px;background:color-mix(in srgb,var(--move-tone) 24%,#fffdf5);border:1px solid color-mix(in srgb,var(--move-tone) 65%,#fffdf5);color:#203d46;font-weight:700;line-height:1.2}
+#detail .move-description strong{font-size:13px;line-height:1.2}
+#detail .move-description small{font-size:11px}
+#detail .moves-guidance{color:#49636a;font-size:12px;margin:0 0 7px}
+#detail .moves-empty[hidden]{display:none!important}
+#detail .xp-progress-caption{font-size:12px;gap:6px;line-height:1.35;margin:3px 0}
+#detail .branch-card.item-locked span{color:#83511b;font-weight:700}
+#detail .branch-card.level-locked span{color:#435966;font-weight:700}
+#detail .evo-status{justify-content:center;background:#f1eee3;border-color:#d4cbb5;color:#52636a}
