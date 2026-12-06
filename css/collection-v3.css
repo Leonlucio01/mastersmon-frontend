@@ -270,3 +270,9 @@ body::before{background:linear-gradient(180deg,#092b4730,#092b4755)}
 .collection .variants button[data-variant=normal][aria-pressed=false],.collection .variants button[data-variant=shiny][aria-pressed=false] {background:linear-gradient(#285368,#163c50);color:#f4f7fa;border-color:#9cb1b7;box-shadow:none;}
 .collection .variants button[data-variant=normal] span,.collection .variants button[data-variant=shiny] span {color:inherit;opacity:1;}
 @media(max-width:760px){.cards:not(.list) .card-open .card-variant-tag{top:31px;right:4px;font-size:8px;padding:1px 3px;}}
+
+/* V4.9.7: complete high-resolution rarity emblems, filter bar only. */
+.collection .variants button{gap:7px;min-height:36px;align-items:center;justify-content:center;}
+.collection .variants .variant-art{display:block;width:48px;height:26px;max-width:48px;max-height:26px;object-fit:contain;flex:0 0 48px;filter:drop-shadow(0 1px 1px rgba(12,24,40,.4));image-rendering:auto;}
+.collection .variants button span{line-height:1.15;}
+@media(max-width:700px){.collection .variants button{gap:4px;min-height:34px}.collection .variants .variant-art{width:34px;height:22px;max-width:34px;max-height:22px;flex-basis:34px;}}
