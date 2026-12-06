@@ -226,3 +226,38 @@ body::before{background:linear-gradient(180deg,#092b4730,#092b4755)}
 #detail .branch-card.item-locked span{color:#83511b;font-weight:700}
 #detail .branch-card.level-locked span{color:#435966;font-weight:700}
 #detail .evo-status{justify-content:center;background:#f1eee3;border-color:#d4cbb5;color:#52636a}
+
+/* V4.9.5: compact companion, stable desktop dialog, accessible move labels. */
+#detail .move-type-pill{background:color-mix(in srgb,var(--move-tone) 34%,#fffdf5);border-color:color-mix(in srgb,var(--move-tone) 80%,#fffdf5);color:#15343e}
+#detail .move-power b{font-size:12px;color:#194653;font-variant-numeric:tabular-nums}
+#detail .branch-grid.single{grid-template-columns:minmax(0,1fr)}
+#detail .branch-grid.single .branch-card{grid-template-columns:110px minmax(0,1fr) auto;align-items:center}
+#detail .branch-grid.single .branch-card .branch-action{grid-column:3;grid-row:1/4;background:#214c5c;color:white;padding:10px 15px;border-radius:8px;font-weight:700;justify-self:end}
+@media(min-width:801px) and (min-height:650px){
+ #detail.modal{position:fixed;inset:0;margin:auto;width:min(1180px,95vw);height:min(700px,92dvh);max-height:92dvh;box-sizing:border-box}
+ #detail .detail-hero{padding:8px 10px;gap:3px}
+ #detail .detail-hero-copy h3{margin:0 0 2px;line-height:1.08}
+ #detail .detail-hero-copy p{margin:3px 0;line-height:1.15}
+ #detail .detail-hero-copy .chips{margin-top:3px}
+ #detail .companion-facts{margin-top:3px}
+ #detail .companion-facts .facts{gap:3px;margin:0}
+ #detail .companion-facts .facts div{padding:4px 7px;line-height:1.15}
+ #detail .xp-panel{margin-top:6px;padding:7px 9px;gap:3px}
+ #detail .xp-panel p{margin:2px 0;line-height:1.15}
+ #detail .xp-total{margin:0;font-size:24px}
+ #detail .xp-progress-caption{margin:1px 0;line-height:1.2}
+ #detail .moves-tab .move-columns>section:first-child{overflow:visible}
+}
+@media(min-width:801px) and (min-height:650px) and (max-height:790px){
+ #detail .detail-habitat{height:clamp(95px,16vh,135px)}
+ #detail .detail-hero-copy h3{font-size:23px}
+ #detail .detail-hero{padding:6px 8px}
+}
+@media(max-width:540px){#detail .branch-grid.single .branch-card{grid-template-columns:85px minmax(0,1fr)}#detail .branch-grid.single .branch-card .branch-action{grid-column:1/-1;grid-row:auto;justify-self:stretch;text-align:center}}
+/* Only activated by the existing server-confirmed success branch. */
+#evolution .evo-celebrate .evo-destination{position:relative;isolation:isolate;animation:evo495-reveal .85s ease-out both}
+#evolution .evo-celebrate .evo-destination::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 20% 20%,#fff4b9 0 2px,transparent 4px),radial-gradient(circle at 80% 30%,#e7bd58 0 3px,transparent 5px),radial-gradient(circle at 75% 75%,#fff4b9 0 2px,transparent 4px),radial-gradient(circle at 30% 65%,#e7bd58 0 2px,transparent 4px);animation:evo495-sparks 1.2s ease-out both}
+@keyframes evo495-reveal{0%{filter:brightness(1.65);box-shadow:0 0 30px #efc86b}100%{filter:brightness(1);box-shadow:inset 0 0 12px #f9df8b66}}
+@keyframes evo495-sparks{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){#evolution .evo-celebrate .evo-destination,#evolution .evo-celebrate .evo-destination::after{animation:none!important}#evolution .evo-celebrate .evo-destination::after{display:none}}
+@media(min-width:801px) and (min-height:650px) and (max-height:700px){#detail .detail-hero{gap:2px;padding:5px 8px}#detail .xp-panel{padding:5px 8px;gap:2px}}
