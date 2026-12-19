@@ -1,4 +1,4 @@
-import {LivingWorld, THEMES, nodeAllowed, nearestWalkable} from './maps-v2-scene.js';
+import {LivingWorld, THEMES, nodeAllowed, nearestWalkable, stepAllowed} from './maps-v2-scene.js';
 
 // This module is loaded ONLY in maps-v2.html. Existing maps.js remains the source
 // of encounter, capture, inventory, language, audio, auth, and presence state.
@@ -25,7 +25,7 @@ guardarNodoActualAvatar=function(id){
 obtenerSiguienteNodoAvatar=function(dir){
  if(!pilot())return oldNext.apply(this,arguments);
  let id=obtenerNodoActualAvatar()?.[dir];
- return id&&nodeAllowed(stage.theme.kind,id)?id:null;
+ return stage.loaded&&id&&stepAllowed(stage.theme.kind,currentNode,id)?id:null;
 };
 function stop(){
  cancelAnimationFrame(frame);frame=null;active=false;
@@ -40,15 +40,21 @@ function mount(){
  if(fallback.has(code)){showNotice(box,tr('Classic view active for this session. Reload to retry 3D.','Vista clásica activa en esta sesión. Recarga para reintentar 3D.'));return}
  const host=document.createElement('div');host.className='mm-world-host';box.append(host);box.classList.add('mm-world-enabled');
  try{
-  stage=new LivingWorld(host,theme);const route=obtenerRutaZonaActual();
-  let start=nearestWalkable(theme.kind,readPos()[zoneId]||oldNode().id);
+  stage=new LivingWorld(host,theme);stage.loaded=false;const mountedStage=stage;const route=obtenerRutaZonaActual();
+  let start=nearestWalkable(theme.kind,readPos()[zoneId]||(theme.kind==='forest'?'gf_15_9':oldNode().id));
   if(!route.nodes[start])throw new Error('Legacy node contract unavailable');
   currentNode=start;savePos(start);active=true;
   let hud=document.createElement('div');hud.className='mm-world-hud';
-  let tag=document.createElement('span');tag.textContent=tr('3D exploration · WASD / arrows','Exploración 3D · WASD / flechas');
-  let camera=document.createElement('button');camera.type='button';camera.textContent=tr('Follow camera','Seguir cámara');camera.addEventListener('click',()=>{if(!stage)return;stage.follow=!stage.follow;camera.textContent=stage.follow?tr('Fixed camera','Cámara fija'):tr('Follow camera','Seguir cámara');if(!stage.follow){stage.camera.position.set(0,29,29);stage.camera.lookAt(0,0,0)}});
+  let tag=document.createElement('span');tag.textContent=tr('Loading 3D…','Cargando 3D…');
+  let camera=document.createElement('button');camera.type='button';camera.textContent=tr('Follow camera','Seguir cámara');camera.addEventListener('click',()=>{if(!stage)return;stage.follow=!stage.follow;camera.textContent=stage.follow?tr('Fixed camera','Cámara fija'):tr('Follow camera','Seguir cámara');});
   let classic=document.createElement('button');classic.type='button';classic.textContent=tr('Classic','Clásico');classic.addEventListener('click',()=>{fallback.add(code);stop();renderizarAvatarMapa();renderizarJugadoresMapa();actualizarBotonesMovimientoDisponibles(false);sincronizarPresenciaLocalMaps();showNotice(box,tr('Classic view active for this session. Reload to retry 3D.','Vista clásica activa en esta sesión. Recarga para reintentar 3D.'))});
-  hud.append(tag,camera,classic);box.append(hud);
+  const button=(label,title,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.onclick=fn;return b};
+  const rotation=button('↻',tr('Rotate camera','Rotar cámara'),()=>stage?.rotate());
+  const plus=button('+',tr('Zoom in','Acercar'),()=>stage?.zoomBy(.2));
+  const minus=button('−',tr('Zoom out','Alejar'),()=>stage?.zoomBy(-.2));
+  hud.append(tag,camera,rotation,minus,plus,classic);box.append(hud);
+  host.addEventListener('click',e=>{if(!pilot()||!stage.loaded)return;const dir=stage.clickedDirection(e,currentNode);if(dir&&obtenerSiguienteNodoAvatar(dir))moverEnMapa(dir)});
+  stage.ready.then(ok=>{if(ok&&stage===mountedStage){stage.loaded=true;tag.textContent=tr('3D · WASD / arrows','3D · WASD / flechas');actualizarBotonesMovimientoDisponibles(false)}});
   // On WebGL context loss immediately show the original scene; never modify server state.
   host.addEventListener('mm-world-error',()=>classic.click(),{once:true});
   renderizarAvatarMapa();actualizarBotonesMovimientoDisponibles(false);
