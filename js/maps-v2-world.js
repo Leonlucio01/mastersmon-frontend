@@ -10,7 +10,7 @@ const tr=(en,es)=>lang()==='es'?es:en;
 const config=()=>THEMES[String(zonaSeleccionadaActual?.codigo||'').toLowerCase()];
 function readPos(){try{return JSON.parse(localStorage.getItem(positionKey)||'{}')||{}}catch{return {}}}
 function savePos(id){try{let p=readPos();p[zoneId]=id;localStorage.setItem(positionKey,JSON.stringify(p))}catch{}}
-const oldNode=obtenerNodoActualAvatar,oldSave=guardarNodoActualAvatar,oldNext=obtenerSiguienteNodoAvatar,oldRender=renderizarZonaExploracion;
+const oldNode=obtenerNodoActualAvatar,oldSave=guardarNodoActualAvatar,oldNext=obtenerSiguienteNodoAvatar,oldRender=renderizarZonaExploracion,oldMoveVisual=moverAvatarVisual;
 let currentNode=null;
 function pilot(){return active&&stage&&config()&&String(zonaSeleccionadaActual?.id)===zoneId}
 obtenerNodoActualAvatar=function(){
@@ -26,6 +26,23 @@ obtenerSiguienteNodoAvatar=function(dir){
  if(!pilot())return oldNext.apply(this,arguments);
  let id=obtenerNodoActualAvatar()?.[dir];
  return stage.loaded&&id&&stepAllowed(stage.theme.kind,currentNode,id)?id:null;
+};
+// Retain the original move/encounter flow; let the visual step finish before presence
+// and encounter requests resume. Bounded wait also handles a hidden tab or zone change.
+moverAvatarVisual=async function(id){
+ if(!pilot())return oldMoveVisual.apply(this,arguments);
+ const mounted=stage;
+ await oldMoveVisual.apply(this,arguments);
+ if(stage!==mounted||!pilot())return;
+ const actor=mounted.actors.get('local');
+ if(!actor)return;
+ mounted.actor('local',{id:'local',local:true,node:id,name:obtenerNombreEntrenadorMaps(),avatar:obtenerRutaAvatarMaps()});
+ await new Promise(resolve=>{
+  let raf=0;const finish=()=>{cancelAnimationFrame(raf);clearTimeout(timer);resolve()};
+  const timer=setTimeout(finish,1200);
+  const check=()=>{if(stage!==mounted||mounted.disposed||(!actor.queue.length&&actor.g.position.distanceTo(actor.target)<.012))finish();else raf=requestAnimationFrame(check)};
+  raf=requestAnimationFrame(check);
+ });
 };
 function stop(){
  cancelAnimationFrame(frame);frame=null;active=false;
@@ -46,15 +63,16 @@ function mount(){
   currentNode=start;savePos(start);active=true;
   let hud=document.createElement('div');hud.className='mm-world-hud';
   let tag=document.createElement('span');tag.textContent=tr('Loading 3D…','Cargando 3D…');
-  let camera=document.createElement('button');camera.type='button';camera.textContent=tr('Follow camera','Seguir cámara');camera.addEventListener('click',()=>{if(!stage)return;stage.follow=!stage.follow;camera.textContent=stage.follow?tr('Fixed camera','Cámara fija'):tr('Follow camera','Seguir cámara');});
+  let camera=document.createElement('button');camera.type='button';camera.textContent=tr('Fixed camera','Cámara fija');camera.addEventListener('click',()=>{if(!stage)return;stage.setFollow(!stage.follow);camera.textContent=stage.follow?tr('Fixed camera','Cámara fija'):tr('Follow camera','Seguir cámara');});
   let classic=document.createElement('button');classic.type='button';classic.textContent=tr('Classic','Clásico');classic.addEventListener('click',()=>{fallback.add(code);stop();renderizarAvatarMapa();renderizarJugadoresMapa();actualizarBotonesMovimientoDisponibles(false);sincronizarPresenciaLocalMaps();showNotice(box,tr('Classic view active for this session. Reload to retry 3D.','Vista clásica activa en esta sesión. Recarga para reintentar 3D.'))});
   const button=(label,title,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.onclick=fn;return b};
   const rotation=button('↻',tr('Rotate camera','Rotar cámara'),()=>stage?.rotate());
   const plus=button('+',tr('Zoom in','Acercar'),()=>stage?.zoomBy(.2));
   const minus=button('−',tr('Zoom out','Alejar'),()=>stage?.zoomBy(-.2));
-  hud.append(tag,camera,rotation,minus,plus,classic);box.append(hud);
+  const sprint=button(tr('Sprint: off','Sprint: no'),tr('Visual sprint mode','Modo visual de carrera rápida'),()=>{if(!stage)return;stage.sprinting=!stage.sprinting;sprint.setAttribute('aria-pressed',String(stage.sprinting));sprint.textContent=stage.sprinting?tr('Sprint: on','Sprint: sí'):tr('Sprint: off','Sprint: no')});sprint.setAttribute('aria-pressed','false');
+  hud.append(tag,camera,rotation,minus,plus,sprint,classic);box.append(hud);
   host.addEventListener('click',e=>{if(!pilot()||!stage.loaded)return;const dir=stage.clickedDirection(e,currentNode);if(dir&&obtenerSiguienteNodoAvatar(dir))moverEnMapa(dir)});
-  stage.ready.then(ok=>{if(ok&&stage===mountedStage){stage.loaded=true;tag.textContent=tr('3D · WASD / arrows','3D · WASD / flechas');actualizarBotonesMovimientoDisponibles(false)}});
+  Promise.all([stage.ready,stage.trainerReady]).then(([ok,trainer])=>{if(ok&&stage===mountedStage){stage.loaded=true;tag.textContent=trainer?tr('3D · WASD / arrows','3D · WASD / flechas'):tr('3D · basic avatar','3D · avatar básico');actualizarBotonesMovimientoDisponibles(false)}});
   // On WebGL context loss immediately show the original scene; never modify server state.
   host.addEventListener('mm-world-error',()=>classic.click(),{once:true});
   renderizarAvatarMapa();actualizarBotonesMovimientoDisponibles(false);

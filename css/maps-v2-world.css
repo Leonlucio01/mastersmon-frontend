@@ -14,3 +14,5 @@
 .mm-world-name{display:flex;align-items:center;gap:4px}
 .mm-world-name img{width:17px!important;height:17px!important;object-fit:contain;display:inline-block!important;border-radius:4px}
 .mm-world-hud{flex-wrap:wrap;justify-content:flex-end}.mm-world-hud span{margin-right:auto}.mm-world-hud button{min-width:34px}.controls{flex-wrap:wrap}
+
+.mm-world-hud button[aria-pressed="true"],#sprint[aria-pressed="true"]{background:#96ddbf;color:#17433c;border-color:#96ddbf}
